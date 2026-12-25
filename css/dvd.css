@@ -1,0 +1,43 @@
+#app-mount::after {
+    content: "";
+    position: fixed;
+    width: 150px;
+    height: 75px;
+    background-color: #ff0055;
+    -webkit-mask: url("https://upload.wikimedia.org/wikipedia/commons/9/9b/DVD_logo.svg") center / contain no-repeat;
+    mask: url("https://upload.wikimedia.org/wikipedia/commons/9/9b/DVD_logo.svg") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 999999;
+    animation:
+        bounce_x 8s linear infinite alternate,
+        bounce_y 6.04s linear infinite alternate,
+        side_hit 48s step-end infinite,
+        floor_hit 30.2s step-end infinite;
+}
+
+@keyframes bounce_x {
+    from { left: 0; }
+    to { left: calc(100% - 150px); }
+}
+
+@keyframes bounce_y {
+    from { top: 0; }
+    to { top: calc(100% - 75px); }
+}
+
+@keyframes side_hit {
+    0% { filter: hue-rotate(0deg); }
+    16.6667% { filter: hue-rotate(60deg); }
+    33.3333% { filter: hue-rotate(120deg); }
+    50% { filter: hue-rotate(180deg); }
+    66.6667% { filter: hue-rotate(240deg); }
+    83.3333% { filter: hue-rotate(300deg); }
+}
+
+@keyframes floor_hit {
+    0% { background-color: #ff0055; }
+    20% { background-color: #00e5ff; }
+    40% { background-color: #ffee00; }
+    60% { background-color: #7cff00; }
+    80% { background-color: #b366ff; }
+}
